@@ -3,7 +3,7 @@ const WHATSAPP_LOJA = "5521999999999";
 
 const ofertas = [
   {
-    imagem: "rosquinha-mabel.webp",
+    imagem: "img/rosquinha-mabel.webp",
     categoria: "biscoitos",
     categoriaNome: "Biscoitos",
     titulo: "Rosquinha Mabel",
@@ -14,7 +14,7 @@ const ofertas = [
     destaque: true
   },
   {
-    imagem: "panetone-difiore.webp",
+    imagem: "img/panetone-difiore.webp",
     categoria: "panetones",
     categoriaNome: "Panetones",
     titulo: "Panetone Di Fiore",
@@ -25,7 +25,7 @@ const ofertas = [
     destaque: true
   },
   {
-    imagem: "piraque-diversos.png",
+    imagem: "img/piraque-diversos.webp",
     categoria: "biscoitos",
     categoriaNome: "Biscoitos",
     titulo: "Piraquê Diversos (Leve 3)",
@@ -36,7 +36,7 @@ const ofertas = [
     destaque: true
   },
   {
-    imagem: "chocolicia.webp",
+    imagem: "img/chocolicia.webp",
     categoria: "chocolates",
     categoriaNome: "Chocolates & Biscoitos",
     titulo: "Chocolícia",
@@ -111,10 +111,10 @@ if (gridCompleto) {
 }
 
 const itensCestaDisponiveis = [
-  { id: 1, imagem: "rosquinha-mabel.webp", nome: "Rosquinha Mabel", preco: 5.99 },
-  { id: 2, imagem: "panetone-difiore.webp", nome: "Panetone Di Fiore", preco: 9.99 },
-  { id: 3, imagem: "piraque-diversos.png", nome: "Piraquê Diversos (3 un.)", preco: 9.99 },
-  { id: 4, imagem: "chocolicia.webp", nome: "Chocolícia", preco: 5.99 }
+  { id: 1, imagem: "img/rosquinha-mabel.webp", nome: "Rosquinha Mabel", preco: 5.99 },
+  { id: 2, imagem: "img/panetone-difiore.webp", nome: "Panetone Di Fiore", preco: 9.99 },
+  { id: 3, imagem: "img/piraque-diversos.webp", nome: "Piraquê Diversos (3 un.)", preco: 9.99 },
+  { id: 4, imagem: "img/chocolicia.webp", nome: "Chocolícia", preco: 5.99 }
 ];
 
 const listaItensCesta = document.getElementById("lista-itens-cesta");
