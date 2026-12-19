@@ -1,3 +1,6 @@
+// Troque pelo número real da loja (DDI+DDD+número)
+const WHATSAPP_LOJA = "5521999999999";
+
 const ofertas = [
   {
     imagem: "rosquinha-mabel.webp",
@@ -57,7 +60,7 @@ function criarCardOferta(item) {
     <span class="tag-desconto">${item.desconto}</span>
     <div>
       <div class="produto-midia">
-        <img src="${item.imagem}" alt="${item.titulo}" onerror="this.outerHTML='<span class=\\'sem-foto-texto\\'>Imagem do Produto</span>'">
+        <img src="${item.imagem}" alt="${item.titulo}" loading="lazy" onerror="this.outerHTML='<span class=\\'sem-foto-texto\\'>Imagem do Produto</span>'">
       </div>
       <span class="categoria-label">${item.categoriaNome}</span>
       <h3>${item.titulo}</h3>
@@ -67,6 +70,7 @@ function criarCardOferta(item) {
       <span class="preco-antigo">${item.precoAntigo}</span>
       <span class="preco-atual">${item.precoAtual}</span>
     </div>
+    <a class="btn-pedir" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP_LOJA}?text=${encodeURIComponent("Olá! Vi a oferta " + item.titulo + " (" + item.precoAtual + ") no site da Cia do Biscoito e quero garantir a minha!")}">Pedir pelo WhatsApp</a>
   `;
 
   return card;
@@ -110,7 +114,7 @@ const itensCestaDisponiveis = [
   { id: 1, imagem: "rosquinha-mabel.webp", nome: "Rosquinha Mabel", preco: 5.99 },
   { id: 2, imagem: "panetone-difiore.webp", nome: "Panetone Di Fiore", preco: 9.99 },
   { id: 3, imagem: "piraque-diversos.png", nome: "Piraquê Diversos (3 un.)", preco: 9.99 },
-  { id: 4, imagem: "chocolicia.jpg", nome: "Chocolícia", preco: 5.99 }
+  { id: 4, imagem: "chocolicia.webp", nome: "Chocolícia", preco: 5.99 }
 ];
 
 const listaItensCesta = document.getElementById("lista-itens-cesta");
@@ -187,7 +191,7 @@ if (listaItensCesta) {
     card.innerHTML = `
       <div class="item-cesta-topo">
         <div class="item-cesta-thumb">
-          <img src="${item.imagem}" alt="${item.nome}" onerror="this.style.display='none'">
+          <img src="${item.imagem}" alt="${item.nome}" loading="lazy" onerror="this.style.display='none'">
         </div>
         <div>
           <h4>${item.nome}</h4>
@@ -267,7 +271,7 @@ if (listaItensCesta) {
 
     texto += `\nTotal estimado: ${resumoValorTotal.textContent}`;
 
-    const url = `https://wa.me/5521999999999?text=${encodeURIComponent(texto)}`;
+    const url = `https://wa.me/${WHATSAPP_LOJA}?text=${encodeURIComponent(texto)}`;
     window.open(url, "_blank");
   });
 
@@ -278,7 +282,28 @@ const formContato = document.getElementById("form-contato");
 if (formContato) {
   formContato.addEventListener("submit", e => {
     e.preventDefault();
-    alert("Mensagem enviada com sucesso! Nossa equipe da unidade Centro entrará em contato.");
+    const nome = document.getElementById("contato-nome")?.value.trim() || "";
+    const telefone = document.getElementById("contato-telefone")?.value.trim() || "";
+    const assunto = document.getElementById("contato-assunto")?.value || "";
+    const mensagem = document.getElementById("contato-mensagem")?.value.trim() || "";
+    let texto = `Olá! Meu nome é ${nome}.\n`;
+    if (telefone) texto += `Meu WhatsApp: ${telefone}\n`;
+    if (assunto) texto += `Assunto: ${assunto}\n`;
+    texto += `\n${mensagem}`;
+    window.open(`https://wa.me/${WHATSAPP_LOJA}?text=${encodeURIComponent(texto)}`, "_blank");
     formContato.reset();
   });
+}
+
+// Menu mobile (hambúrguer)
+const btnMenu = document.querySelector(".btn-menu-mobile");
+const menuNav = document.querySelector(".menu");
+if (btnMenu && menuNav) {
+  btnMenu.addEventListener("click", () => {
+    const aberto = menuNav.classList.toggle("menu-aberto");
+    btnMenu.setAttribute("aria-expanded", aberto);
+  });
+  menuNav.querySelectorAll("a").forEach(a =>
+    a.addEventListener("click", () => menuNav.classList.remove("menu-aberto"))
+  );
 }
