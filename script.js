@@ -1,4 +1,4 @@
-// Troque pelo número real da loja (DDI+DDD+número)
+// whatsapp da loja
 const WHATSAPP_LOJA = "5521999999999";
 
 const ofertas = [
