@@ -49,7 +49,7 @@ body {
 }
 
 .logo-img {
-  height: 125px;
+  height: 64px;
   width: auto;
   display: block;
   transition: transform 0.25s ease;
